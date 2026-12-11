@@ -344,6 +344,7 @@ footer{padding:0 0 calc(30px + env(safe-area-inset-bottom,0px));overflow:hidden}
   .circ path,.rq-heard path{stroke-dashoffset:0}
   .portrait::before{display:none}
 }
+p,li,h3,h2,.lede,.read-txt{text-wrap:pretty}
 </style>
 </head>
 <body>
@@ -448,11 +449,11 @@ footer{padding:0 0 calc(30px + env(safe-area-inset-bottom,0px));overflow:hidden}
     <div class="w eng">
       <div class="eng-head" data-r><p class="eb sx">(04) Engagements</p><h2 id="work-h">How we <em>engage.</em></h2><p>Built for founder‑led companies of 50 to 500 people, starting with logistics, manufacturing and industrial services in South India.</p></div>
       <div>
-        <article class="offer" data-r><div class="meta"><span class="eb">01</span><span class="eb">1‑week assessment · then fixed price</span></div><h3>Intelligence Build</h3><p><b>Put intelligence to work.</b> We map where AI earns its place in your business, then build it: agents, decision tools and automation, and, as Prism Labs matures, domain models deployed on your own infrastructure.</p><ul><li>AI assessment</li><li>Agents &amp; automation</li><li>Decision tools</li><li>Domain models (soon)</li></ul></article>
-        <article class="offer" data-r><div class="meta"><span class="eb">02</span><span class="eb">2–3 weeks · Fixed price</span></div><h3>The Diagnostic</h3><p><b>Find the real problem.</b> We talk to leadership and the people on the ground separately, find the thread connecting what they say, and run a workshop where your team sees it and owns it. You get a one‑page problem statement and a ranked plan.</p><ul><li>Stakeholder interviews</li><li>AI data diagnostic</li><li>Ownership workshop</li><li>One-page plan</li></ul></article>
-        <article class="offer" data-r><div class="meta"><span class="eb">03</span><span class="eb">3–6 months · Monthly</span></div><h3>Execution Partner</h3><p><b>Make the plan happen.</b> We stay on as your part‑time strategy head: weekly reviews, clear KPIs, and unblocking people until the change sticks.</p><ul><li>Weekly reviews</li><li>KPI dashboard</li><li>Part-time strategy head</li></ul></article>
+        <article class="offer" data-r><div class="meta"><span class="eb">01</span><span class="eb">2–3 weeks · Fixed price</span></div><h3>The Diagnostic</h3><p><b>Find the real problem.</b> We talk to leadership and the people on the ground separately, run an AI diagnostic on your data, and hold a workshop where your team sees the problem and owns it. You get a one‑page problem statement and a ranked plan, including where intelligence systems will pay off.</p><ul><li>Stakeholder interviews</li><li>AI data diagnostic</li><li>Ownership workshop</li><li>One-page plan</li></ul></article>
+        <article class="offer" data-r><div class="meta"><span class="eb">02</span><span class="eb">Scoped from the Diagnostic · Fixed price per system</span></div><h3>Intelligence Build</h3><p><b>Put intelligence to work.</b> We build what the Diagnostic points to: agents, decision tools and automation, and, as Prism Labs matures, domain models running on your own infrastructure.</p><ul><li>System design</li><li>Agents &amp; automation</li><li>Decision tools</li><li>Domain models (soon)</li></ul></article>
+        <article class="offer" data-r><div class="meta"><span class="eb">03</span><span class="eb">3–6 months · Monthly</span></div><h3>Execution Partner</h3><p><b>Make it stick.</b> We stay on as your part‑time strategy head: weekly reviews, clear KPIs, and unblocking people until the change holds.</p><ul><li>Weekly reviews</li><li>KPI dashboard</li><li>Part-time strategy head</li></ul></article>
         
-        <article class="offer" data-r><div class="meta"><span class="eb">Add‑on</span><span class="eb">Per deck</span></div><h3>Insight decks</h3><p><b>Tell the story that wins the room.</b> Board, bank and investor presentations built the way top strategy firms build them: research first, one clear message per page.</p><ul><li>Board decks</li><li>Investor pitch</li><li>Bank proposals</li></ul></article>
+        <article class="offer" data-r><div class="meta"><span class="eb">Recurring</span><span class="eb">Monthly · Retainer</span></div><h3>Prism Perspective</h3><p><b>Know where your business stands, every month.</b> AI does the reading, we do the thinking, you make the calls. A monthly brief on what moved, why, and what to watch; a leadership session each quarter on the three decisions that matter next.</p><ul><li>Monthly intelligence brief</li><li>Quarterly leadership session</li><li>Decision memo</li><li>Board &amp; investor decks on demand</li></ul></article>
       </div>
     </div>
   </section>
@@ -943,5 +944,8 @@ raf=requestAnimationFrame(loop);
 </script>
 
 
+<script>
+(function(){var sel='main p,main li,main h3,main h2,.h-sub,.mani,footer span';document.querySelectorAll(sel).forEach(function(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,null),n,last=null;while(n=w.nextNode()){if(/\S/.test(n.nodeValue))last=n}if(!last)return;var v=last.nodeValue,m=v.match(/^([\s\S]*\S) +(\S+\s*)$/);if(m)last.nodeValue=m[1]+'\u00a0'+m[2];else if(/^\S+\s*$/.test(v)){var prev=last.previousSibling;if(prev&&prev.nodeType===3&&/ $/.test(prev.nodeValue))prev.nodeValue=prev.nodeValue.replace(/ $/,'\u00a0')}})})();
+</script>
 </body>
 </html>
