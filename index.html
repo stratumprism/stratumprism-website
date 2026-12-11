@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07090c">
+<meta name="color-scheme" content="dark">
 <title>Stratum Prism | Applied Intelligence &amp; Advisory</title>
-<meta name="claude:search" content="Preview of a company website for an applied-intelligence and advisory firm. Dark page with a glowing prism, sections on AI systems, advisory method, engagements, AI principles and a contact form.">
 <meta name="description" content="Stratum Prism is an applied-intelligence and advisory firm. We build AI systems around how your business runs, with your data kept in your own accounts, and advise leadership on where it matters most.">
 <meta property="og:title" content="Stratum Prism">
 <meta property="og:description" content="Applied intelligence and advisory.">
@@ -345,6 +346,36 @@ footer{padding:0 0 calc(30px + env(safe-area-inset-bottom,0px));overflow:hidden}
   .portrait::before{display:none}
 }
 p,li,h3,.lede,.read-txt,.rq-ask,.rq-heard{text-wrap:pretty}h2,.h2{text-wrap:balance}
+
+/* ---------- phones: device polish ---------- */
+/* iPhone: keep the bar and the page clear of the notch, the Dynamic Island and rounded corners */
+.pill{top:max(14px,calc(env(safe-area-inset-top,0px) + 6px))}
+.w{padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+/* hero: the clock and the scroll hint no longer collide on narrow screens */
+@media (max-width:560px){.hud-r{display:none}}
+/* method: the five steps come first, the layer graphic follows, smaller */
+@media (max-width:900px){.stack-wrap{order:0;height:220px;margin-top:12px}.stack{width:44vw;max-width:230px;--gap:20px}}
+/* the real question: each pair reads as a small card */
+@media (max-width:800px){
+  .rq-labels,.rq-ar,.rq-ask .note{display:none}
+  .rq{border-top:0;display:grid;gap:12px}
+  .rq-row{gap:8px;padding:18px 18px 20px;border:1px solid var(--line2);border-radius:16px;background:rgba(255,255,255,.02)}
+  .rq-row::before,.rq-ask::before{display:block;font:500 11px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;font-style:normal;color:var(--dim)}
+  .rq-row::before{content:"What we hear"}
+  .rq-ask::before{content:"What we ask";color:var(--acc);margin:10px 0 4px}
+}
+/* contact card line wraps cleanly */
+.card .live{flex-wrap:wrap;row-gap:2px}
+/* iPhone: no zoom when a field is tapped */
+@media (pointer:coarse){.f input,.f textarea,.other textarea{font-size:max(16px,1em)}}
+/* thumb reach: talk to us and WhatsApp within reach once past the opening screen */
+.mbar{display:none}
+@media (max-width:820px){
+  .mbar{display:flex;gap:8px;position:fixed;left:max(12px,env(safe-area-inset-left,0px));right:max(12px,env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:49;padding:7px;border:1px solid var(--line2);border-radius:999px;background:rgba(8,10,15,.92);box-shadow:0 10px 40px -10px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.05);opacity:0;transform:translateY(calc(100% + 24px));pointer-events:none;transition:opacity .35s ease,transform .5s var(--ease)}
+  .mbar.show{opacity:1;transform:none;pointer-events:auto}
+  .mbar .btn{flex:1;justify-content:center;min-height:46px;padding:0 14px}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+}
 </style>
 </head>
 <body>
@@ -508,9 +539,11 @@ p,li,h3,.lede,.read-txt,.rq-ask,.rq-heard{text-wrap:pretty}h2,.h2{text-wrap:bala
   </section>
 </main>
 
+<nav class="mbar" id="mbar" aria-label="Quick contact"><a class="btn" href="#contact">Talk to us <span class="ar" aria-hidden="true">→</span></a><a class="btn ghost" href="https://wa.me/917550059511" target="_blank" rel="noopener">WhatsApp</a></nav>
+
 <footer>
   <div class="ghostmark" aria-hidden="true">Stratum Prism</div>
-  <div class="w f-row"><span class="f-brand"><span class="mark3d" data-mark3d-mirror aria-hidden="true"><canvas></canvas></span><span><b>Stratum Prism Private Limited</b></span></span><span>© 2026 Stratum Prism</span></div>
+  <div class="w f-row"><span class="f-brand"><span class="mark3d" data-mark3d-mirror aria-hidden="true"><canvas></canvas></span><span><b>Stratum Prism Private Limited</b> · CIN U62099TN2026PTC200066</span></span><span>Registered office: Alwarpet, Chennai, Tamil Nadu, India</span><span>© 2026 Stratum Prism</span></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
@@ -524,6 +557,11 @@ p,li,h3,.lede,.read-txt,.rq-ask,.rq-heard{text-wrap:pretty}h2,.h2{text-wrap:bala
   var lenis=null;
   if(window.Lenis&&!reduce){lenis=new Lenis({lerp:.09,smoothWheel:true});(function raf(t){lenis.raf(t);requestAnimationFrame(raf)})(performance.now())}
   $$('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){var id=a.getAttribute('href'),el=id.length>1?$(id):null;if(!el)return;e.preventDefault();if(lenis)lenis.scrollTo(el,{offset:id==='#top'?0:-70,duration:1.5});else el.scrollIntoView({behavior:reduce?'auto':'smooth'})})});
+
+  /* phones: quick-contact bar shows after the opening screen, hides at the contact section */
+  (function(){var bar=$('#mbar'),hero=$('#top'),ct=$('#contact');if(!bar||!hero||!ct)return;var tk=0;
+    function upd(){tk=0;var vh=innerHeight,past=hero.getBoundingClientRect().bottom<vh*.6,c=ct.getBoundingClientRect(),atCt=c.top<vh*.85&&c.bottom>0;bar.classList.toggle('show',past&&!atCt)}
+    addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd()})();
 
   /* live clock in the visitor's own time zone */
   var fmt;try{fmt=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',hour12:false})}catch(e){}
@@ -780,6 +818,7 @@ const reduce=document.documentElement.classList.contains('rm');
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
 let W=innerWidth,H=innerHeight;
 const isSmall=()=>W<760,wide=()=>W>900;
+const lowEnd=isSmall()&&((navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4||!!(navigator.connection&&navigator.connection.saveData));
 let PR=Math.min(devicePixelRatio||1,isSmall()?1.25:1.5);
 renderer.setPixelRatio(PR);renderer.setSize(W,H,false);
 renderer.setClearColor(0x07090c,1);
@@ -859,7 +898,7 @@ const COLS=[0xff5f57,0xff9f43,0xf4f06a,0x3ee08f,0x3fd0ff,0xff9f43];
 const rays=COLS.map(c=>{const r=beamMesh(c,18,.07,.9);r.position.set(S/4,-.02,0);light.add(r);return r});
 
 /* ---------- dust in the light ---------- */
-const DN=isSmall()?240:480,dp=new Float32Array(DN*3),ds=new Float32Array(DN);
+const DN=lowEnd?150:isSmall()?240:480,dp=new Float32Array(DN*3),ds=new Float32Array(DN);
 for(let i=0;i<DN;i++){dp[i*3]=(Math.random()-.5)*20;dp[i*3+1]=(Math.random()-.5)*12;dp[i*3+2]=(Math.random()-.5)*8-1;ds[i]=Math.random()}
 const dg=new THREE.BufferGeometry();dg.setAttribute('position',new THREE.BufferAttribute(dp,3));dg.setAttribute('seed',new THREE.BufferAttribute(ds,1));
 const dustMat=new THREE.ShaderMaterial({transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,uniforms:{T:{value:0},P:{value:PR},V:{value:1}},
@@ -890,6 +929,15 @@ function resize(){
 addEventListener('resize',resize);
 
 /* ---------- auto quality: step down if frames are slow, so it never stutters ---------- */
+/* phones: put the prism in the clear space between the top bar and the opening line, sized to fit */
+let phY=null,phS=null,placeAt=-1;
+const hSticky=document.querySelector('.h-sticky'),hEb=document.querySelector('#htext .eb');
+function placePhone(now){
+  placeAt=now;if(!hSticky||!hEb||!halfH)return;
+  const top=hEb.getBoundingClientRect().top-hSticky.getBoundingClientRect().top;
+  const navB=72,avail=Math.max(70,top-navB-14),cy=navB+avail/2,ppu=H/(2*halfH);
+  phY=1-2*cy/H;phS=Math.max(.26,Math.min(isSmall()?.52:.62,avail/(ppu*2.8)));
+}
 let level=0,samples=0,acc=0,warm=0;
 function step(){
   level++;
@@ -897,6 +945,10 @@ function step(){
   else if(level===2){glass.transmission=0;glass.transparent=true;glass.opacity=.22;glass.roughness=.15;glass.needsUpdate=true;bloom.strength=.7}
   else if(level===3){bloom.enabled=false}
 }
+
+if(lowEnd)step();
+/* Android: when the battery is low and not charging, start lighter */
+if(navigator.getBattery)navigator.getBattery().then(b=>{const chk=()=>{if(!b.charging&&b.level<=.2)while(level<2)step()};chk();b.addEventListener('levelchange',chk);b.addEventListener('chargingchange',chk)}).catch(()=>{});
 
 /* ---------- loop ---------- */
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),smooth=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t)};
@@ -916,7 +968,8 @@ function loop(now){
   const on=vis>.004;
   rig.visible=on;dust.visible=on;
   if(on){
-    const D=wide()?{x:.52,y:.12,s:.95,b:Math.PI-.42,base:-.3}:{x:0,y:.52,s:isSmall()?.52:.62,b:Math.PI-.55,base:-.16};
+    if(!wide()&&(placeAt<0||now-placeAt>1500))placePhone(now);
+    const D=wide()?{x:.52,y:.12,s:.95,b:Math.PI-.42,base:-.3}:{x:0,y:phY!==null?phY:.52,s:phS!==null?phS:(isSmall()?.52:.62),b:Math.PI-.55,base:-.16};
     rig.position.set(D.x*halfW,(D.y+(1-vis)*.25)*halfH,0);rig.scale.setScalar(D.s*Math.pow(vis,.6));
     prism.rotation.set(.3+Math.sin(t*.3)*.08-mouse.y*.2,-.8+Math.sin(t*.22)*.42+mouse.x*.4,.05+Math.sin(t*.19)*.03);
     beam.rotation.z=D.b;
